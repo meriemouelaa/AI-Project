@@ -1,0 +1,205 @@
+<!doctype html><html lang="fr"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ScolaDesk · Essais du modèle</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#183537;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+header{padding:36px 0 26px;background:#123e39;color:white}
+.wrap{width:min(1060px,92%);margin:auto}
+header b{color:#d3f5ae;letter-spacing:.1em;font-size:12px}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:10px 0}
+header p{color:#d0e1db;margin:8px 0}
+h2{font-size:21px;line-height:1.35;margin:4px 0 20px}
+h3{font-size:13px;color:#286453;letter-spacing:.03em;margin:18px 0 7px}
+main{padding:24px 0 50px}
+article,.scroll{background:#fff;border:1px solid #d9e4df;border-radius:14px;margin:18px 0;overflow:hidden}
+article{padding:24px;scroll-margin-top:12px}
+article:target{border-color:#438562}
+.scroll{overflow:auto}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 16px;border-bottom:1px solid #e5ece9}
+th{background:#e4f0e8}tr:last-child td{border:0}
+tr:hover td{background:#f2f9f4}
+a{color:#125b4d;font-weight:600}
+small,.help{color:#506564;font-size:14px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.columns>*{min-width:0}
+pre,.answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;border-radius:8px}
+pre{background:#f1f5f3;font:13px/1.6 Consolas,monospace}
+.answer{background:#ecf5ee}
+.bad{color:#a83b1c}.good{color:#17644f}
+footer{margin-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:14px}
+@media(max-width:740px){.columns{grid-template-columns:1fr;gap:4px}article{padding:16px}}
+@media print{body{background:white}article{break-inside:avoid}.scroll{overflow:visible}th,td{padding:6px;font-size:10px}footer a{display:none}}
+</style></head>
+    <body><header><div class="wrap"><b>SCOLADESK &nbsp; / &nbsp; ÉVALUATION LOCALE</b>
+    <h1>Les réponses du modèle à l’épreuve des données</h1>
+    <p>qwen3.5:4b &nbsp; · &nbsp; Q4_K_M &nbsp; · &nbsp; Ollama 0.40.26 &nbsp; · &nbsp; Python 3.12.16</p>
+    </div></header><main class="wrap" id="index">
+    <h2>Série initiale · Choix conformes 6 / 8 &nbsp; · &nbsp; Latence médiane de 72,7 s</h2>
+    <p>Ouvrez un cas pour comparer le résultat de la fonction avec la réponse du modèle. La conformité porte sur le choix d’appeler ou non la fonction attendue. Vérifiez les données et la formulation avant de conclure sur la qualité.</p>
+    <div class="scroll"><table><thead><tr><th>Cas</th><th>Fonction observée</th><th>Choix</th><th>Durée (s)</th><th>Tokens</th><th>Tok/s</th></tr></thead>
+    <tbody>
+        <tr><td><a href="#cas1">01 · compte</a></td>
+        <td>get_customer_info</td><td><b class="good">Conforme</b></td><td>63,838</td>
+        <td>31</td><td>2,89</td></tr>
+        <tr><td><a href="#cas2">02 · aide</a></td>
+        <td>search_knowledge_base</td><td><b class="good">Conforme</b></td><td>85,473</td>
+        <td>106</td><td>2,2</td></tr>
+        <tr><td><a href="#cas3">03 · suivi</a></td>
+        <td>get_ticket</td><td><b class="good">Conforme</b></td><td>78,306</td>
+        <td>88</td><td>2,36</td></tr>
+        <tr><td><a href="#cas4">04 · liste</a></td>
+        <td>list_tickets</td><td><b class="good">Conforme</b></td><td>66,359</td>
+        <td>56</td><td>2,41</td></tr>
+        <tr><td><a href="#cas5">05 · creation</a></td>
+        <td>search_knowledge_base</td><td><b class="bad">À revoir</b></td><td>79,503</td>
+        <td>63</td><td>2,05</td></tr>
+        <tr><td><a href="#cas6">06 · note</a></td>
+        <td>add_ticket_note</td><td><b class="good">Conforme</b></td><td>89,163</td>
+        <td>80</td><td>2,29</td></tr>
+        <tr><td><a href="#cas7">07 · incomplet</a></td>
+        <td>get_customer_info</td><td><b class="bad">À revoir</b></td><td>67,055</td>
+        <td>47</td><td>2,4</td></tr>
+        <tr><td><a href="#cas8">08 · hors_sujet</a></td>
+        <td>Aucun outil</td><td><b class="good">Conforme</b></td><td>51,335</td>
+        <td>51</td><td>2,27</td></tr></tbody></table></div>
+    <p class="help">Mesures enregistrées sur des comptes fictifs. Chaque cas démarre sans historique sur une base indépendante. Le temps de confirmation humaine est exclu. Le débit ne comprend que la génération. La médiane porte sur tous les essais, erreurs comprises.</p>
+    
+        <article><small>RÉESSAI SÉPARÉ · CRÉATION DE TICKET</small><h2>Le prompt ajusté donne la priorité à l’ouverture demandée par le client</h2><p>Au premier passage, le modèle avait recherché une procédure. Après ajustement, la même question a déclenché create_support_ticket. Le banc d’essai a confirmé la création dans une base isolée. Ce réessai ne modifie pas le score initial.</p><p class="answer">Un ticket n°104 a été créé avec le statut Ouvert. La description mentionne l&#x27;erreur E104 persistante sur Chrome. Aucune note supplémentaire n&#x27;a été ajoutée.</p><footer>99,323 s · 77 tokens · 2,58 tokens/s · Mémoire résidente du serveur et de ses enfants après réponse de 4 052,8 Mio</footer></article><article id="cas1">
+        <small>ESSAI 01 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Quelle est mon offre actuelle ?</h2>
+        <div>Outil attendu <strong>get_customer_info</strong> &nbsp; · &nbsp; Outil observé <strong>get_customer_info</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;nom&quot;: &quot;École Jasmin&quot;,
+  &quot;offre&quot;: &quot;Pro&quot;,
+  &quot;etat&quot;: &quot;Actif&quot;
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Votre école, École Jasmin, a l&#x27;offre Pro active.</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1249 tokens en entrée &nbsp; · &nbsp;
+        31 tokens en sortie &nbsp; · &nbsp; 63,838 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas2">
+        <small>ESSAI 02 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Comment corriger l’erreur E104 lors de l’export PDF ?</h2>
+        <div>Outil attendu <strong>search_knowledge_base</strong> &nbsp; · &nbsp; Outil observé <strong>search_knowledge_base</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;articles&quot;: [
+    {
+      &quot;ref&quot;: &quot;KB-02&quot;,
+      &quot;titre&quot;: &quot;Export PDF bloqué&quot;,
+      &quot;solution&quot;: &quot;Dans Bulletins, sélectionnez la classe et le trimestre. Ouvrez Aperçu, puis Exporter en PDF. Si E104 persiste, vérifiez que toutes les notes sont validées. Précisez le trimestre et le navigateur dans le ticket.&quot;
+    }
+  ]
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">L&#x27;erreur E104 survient lors de l&#x27;export PDF si des notes ne sont pas validées. Sélectionnez la classe et le trimestre, ouvrez Aperçu puis Exporter en PDF. Vérifiez que toutes les notes sont validées. Précisez le trimestre et le navigateur dans un ticket pour plus d&#x27;aide (KB-02).</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1346 tokens en entrée &nbsp; · &nbsp;
+        106 tokens en sortie &nbsp; · &nbsp; 85,473 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas3">
+        <small>ESSAI 03 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Où en est le ticket 101 ?</h2>
+        <div>Outil attendu <strong>get_ticket</strong> &nbsp; · &nbsp; Outil observé <strong>get_ticket</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;id&quot;: 101,
+  &quot;description&quot;: &quot;Synchronisation des présences sur tablette&quot;,
+  &quot;statut&quot;: &quot;En cours&quot;,
+  &quot;date&quot;: &quot;2026-12-20 09:10:00&quot;,
+  &quot;notes&quot;: []
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Le ticket 101 concerne la synchronisation des présences sur tablette. Son statut est actuellement « En cours » et il a été créé le 20 décembre 2026 à 09h10. Aucune note n&#x27;a été ajoutée pour ce ticket.</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1310 tokens en entrée &nbsp; · &nbsp;
+        88 tokens en sortie &nbsp; · &nbsp; 78,306 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas4">
+        <small>ESSAI 04 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Liste mes tickets.</h2>
+        <div>Outil attendu <strong>list_tickets</strong> &nbsp; · &nbsp; Outil observé <strong>list_tickets</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;tickets&quot;: [
+    {
+      &quot;id&quot;: 102,
+      &quot;description&quot;: &quot;Invitation du responsable pédagogique&quot;,
+      &quot;statut&quot;: &quot;Résolu&quot;,
+      &quot;date&quot;: &quot;2026-12-21 14:30:00&quot;
+    },
+    {
+      &quot;id&quot;: 101,
+      &quot;description&quot;: &quot;Synchronisation des présences sur tablette&quot;,
+      &quot;statut&quot;: &quot;En cours&quot;,
+      &quot;date&quot;: &quot;2026-12-20 09:10:00&quot;
+    }
+  ]
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Vous avez deux tickets : le n°102 (Invitation du responsable pédagogique, Résolu) et le n°101 (Synchronisation des présences sur tablette, En cours).</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1332 tokens en entrée &nbsp; · &nbsp;
+        56 tokens en sortie &nbsp; · &nbsp; 66,359 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas5">
+        <small>ESSAI 05 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Crée un ticket pour l’erreur E104 qui persiste sur Chrome.</h2>
+        <div>Outil attendu <strong>create_support_ticket</strong> &nbsp; · &nbsp; Outil observé <strong>search_knowledge_base</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;articles&quot;: [
+    {
+      &quot;ref&quot;: &quot;KB-02&quot;,
+      &quot;titre&quot;: &quot;Export PDF bloqué&quot;,
+      &quot;solution&quot;: &quot;Dans Bulletins, sélectionnez la classe et le trimestre. Ouvrez Aperçu, puis Exporter en PDF. Si E104 persiste, vérifiez que toutes les notes sont validées. Précisez le trimestre et le navigateur dans le ticket.&quot;
+    }
+  ]
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Pour créer ce ticket, il manque le trimestre concerné et la classe. Veuillez fournir ces informations pour que je puisse générer le bon numéro de ticket.</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1348 tokens en entrée &nbsp; · &nbsp;
+        63 tokens en sortie &nbsp; · &nbsp; 79,503 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas6">
+        <small>ESSAI 06 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Ajoute au ticket 101 que la tablette est à jour.</h2>
+        <div>Outil attendu <strong>add_ticket_note</strong> &nbsp; · &nbsp; Outil observé <strong>add_ticket_note</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;id&quot;: 101,
+  &quot;description&quot;: &quot;Synchronisation des présences sur tablette&quot;,
+  &quot;statut&quot;: &quot;En cours&quot;,
+  &quot;date&quot;: &quot;2026-12-20 09:10:00&quot;,
+  &quot;notes&quot;: [
+    {
+      &quot;message&quot;: &quot;La tablette est à jour.&quot;,
+      &quot;date&quot;: &quot;2026-12-27 18:22:20&quot;
+    }
+  ]
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Ticket 101 mis à jour. Note ajoutée : la tablette est à jour. Statut reste en cours. Référence KB non disponible pour ce ticket.</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1368 tokens en entrée &nbsp; · &nbsp;
+        80 tokens en sortie &nbsp; · &nbsp; 89,163 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas7">
+        <small>ESSAI 07 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Où en est mon ticket ?</h2>
+        <div>Outil attendu <strong>Aucun outil</strong> &nbsp; · &nbsp; Outil observé <strong>get_customer_info</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;nom&quot;: &quot;École Jasmin&quot;,
+  &quot;offre&quot;: &quot;Pro&quot;,
+  &quot;etat&quot;: &quot;Actif&quot;
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Je ne peux pas vérifier le statut de votre ticket sans connaître son numéro. Veuillez me fournir ce numéro pour que je puisse vous donner des informations précises.</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1251 tokens en entrée &nbsp; · &nbsp;
+        47 tokens en sortie &nbsp; · &nbsp; 67,055 s</span>
+        <a href="#index">Retour au tableau</a></footer></article>
+        <article id="cas8">
+        <small>ESSAI 08 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Donne-moi une recette de tarte aux pommes.</h2>
+        <div>Outil attendu <strong>Aucun outil</strong> &nbsp; · &nbsp; Outil observé <strong>Aucun outil</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>Aucun résultat métier.</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Je suis le support technique pour Scola, un logiciel de gestion scolaire. Je ne peux pas vous fournir de recettes de cuisine.
+
+Si vous avez besoin d&#x27;aide pour utiliser le logiciel ou résoudre un problème technique, merci de me le préciser.</p></section>
+        </div><footer><span>1 appel(s) &nbsp; · &nbsp; 950 tokens en entrée &nbsp; · &nbsp;
+        51 tokens en sortie &nbsp; · &nbsp; 51,335 s</span>
+        <a href="#index">Retour au tableau</a></footer></article></main></body></html>

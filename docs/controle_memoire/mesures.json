@@ -1,0 +1,34 @@
+{
+  "config": {
+    "modele": "qwen3.5:4b",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.26",
+    "systeme": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "memoire_rss_disponible": true
+  },
+  "essais": [
+    {
+      "cas": "creation",
+      "repetition": 1,
+      "temperature": 0.1,
+      "attendu": "create_support_ticket",
+      "observe": "create_support_ticket",
+      "routage_ok": true,
+      "indice_present": true,
+      "question": "Crée un ticket pour l’erreur E104 qui persiste sur Chrome.",
+      "reponse": "Un ticket n°104 a été créé avec le statut Ouvert. La description mentionne l'erreur E104 persistante sur Chrome. Aucune note supplémentaire n'a été ajoutée.",
+      "erreur": "",
+      "resultat": "{\"id\": 104, \"description\": \"Erreur E104 persiste sur Chrome\", \"statut\": \"Ouvert\", \"date\": \"2026-12-27 18:26:11\", \"notes\": []}",
+      "arguments": "{\"description\": \"Erreur E104 persiste sur Chrome\"}",
+      "appels": 2,
+      "tokens": 77,
+      "tokens_entree": 1575,
+      "tokens_s": 2.58,
+      "chargement_ns": 18347130453,
+      "latence_s": 99.323,
+      "vram_modele_mio": 0.0,
+      "rss_ollama_et_enfants_mio": 4052.8
+    }
+  ]
+}

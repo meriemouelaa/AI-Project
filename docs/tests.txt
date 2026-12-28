@@ -1,0 +1,32 @@
+test_annulation (tests.test_scola.Cas.test_annulation) ... ok
+test_appels_multiples (tests.test_scola.Cas.test_appels_multiples) ... ok
+test_cloisonnement (tests.test_scola.Cas.test_cloisonnement) ... ok
+test_compte (tests.test_scola.Cas.test_compte) ... ok
+test_confirmation_unique (tests.test_scola.Cas.test_confirmation_unique) ... ok
+test_cycle_ollama_simule (tests.test_scola.Cas.test_cycle_ollama_simule) ... ok
+test_entree_vide (tests.test_scola.Cas.test_entree_vide) ... ok
+test_expiration (tests.test_scola.Cas.test_expiration) ... ok
+test_historique (tests.test_scola.Cas.test_historique) ... ok
+test_lecture_seule (tests.test_scola.Cas.test_lecture_seule) ... ok
+test_liste_blanche (tests.test_scola.Cas.test_liste_blanche) ... ok
+test_note (tests.test_scola.Cas.test_note) ... ok
+test_ollama_absent (tests.test_scola.Cas.test_ollama_absent) ... ok
+test_panne_apres_commit (tests.test_scola.Cas.test_panne_apres_commit) ... ok
+test_precision (tests.test_scola.Cas.test_precision) ... ok
+test_precision_creation (tests.test_scola.Cas.test_precision_creation) ... ok
+test_recherche (tests.test_scola.Cas.test_recherche) ... ok
+test_resolu (tests.test_scola.Cas.test_resolu) ... ok
+test_revalidation (tests.test_scola.Cas.test_revalidation) ... ok
+test_sans_support_outils (tests.test_scola.Cas.test_sans_support_outils) ... ok
+test_suivi_incomplet_sans_lecture (tests.test_scola.Cas.test_suivi_incomplet_sans_lecture) ... ok
+test_api (tests.test_scola.HTTP.test_api) ... 127.0.0.1 - - [27/Dec/2026 19:24:19] "POST /chat HTTP/1.1" 403 -
+127.0.0.1 - - [27/Dec/2026 19:24:19] "POST /chat HTTP/1.1" 400 -
+127.0.0.1 - - [27/Dec/2026 19:24:19] "POST /chat HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:24:19] "POST /decision HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:24:19] "POST /decision HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.579s
+
+OK

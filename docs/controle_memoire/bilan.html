@@ -1,0 +1,62 @@
+<!doctype html><html lang="fr"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ScolaDesk · Essais du modèle</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#183537;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+header{padding:36px 0 26px;background:#123e39;color:white}
+.wrap{width:min(1060px,92%);margin:auto}
+header b{color:#d3f5ae;letter-spacing:.1em;font-size:12px}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:10px 0}
+header p{color:#d0e1db;margin:8px 0}
+h2{font-size:21px;line-height:1.35;margin:4px 0 20px}
+h3{font-size:13px;color:#286453;letter-spacing:.03em;margin:18px 0 7px}
+main{padding:24px 0 50px}
+article,.scroll{background:#fff;border:1px solid #d9e4df;border-radius:14px;margin:18px 0;overflow:hidden}
+article{padding:24px;scroll-margin-top:12px}
+article:target{border-color:#438562}
+.scroll{overflow:auto}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 16px;border-bottom:1px solid #e5ece9}
+th{background:#e4f0e8}tr:last-child td{border:0}
+tr:hover td{background:#f2f9f4}
+a{color:#125b4d;font-weight:600}
+small,.help{color:#506564;font-size:14px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.columns>*{min-width:0}
+pre,.answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;border-radius:8px}
+pre{background:#f1f5f3;font:13px/1.6 Consolas,monospace}
+.answer{background:#ecf5ee}
+.bad{color:#a83b1c}.good{color:#17644f}
+footer{margin-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:14px}
+@media(max-width:740px){.columns{grid-template-columns:1fr;gap:4px}article{padding:16px}}
+@media print{body{background:white}article{break-inside:avoid}.scroll{overflow:visible}th,td{padding:6px;font-size:10px}footer a{display:none}}
+</style></head>
+    <body><header><div class="wrap"><b>SCOLADESK &nbsp; / &nbsp; ÉVALUATION LOCALE</b>
+    <h1>Les réponses du modèle à l’épreuve des données</h1>
+    <p>qwen3.5:4b &nbsp; · &nbsp; Q4_K_M &nbsp; · &nbsp; Ollama 0.40.26 &nbsp; · &nbsp; Python 3.12.16</p>
+    </div></header><main class="wrap" id="index">
+    <h2>Choix conformes · 1 / 1 &nbsp; · &nbsp; Latence médiane de 99,3 s</h2>
+    <p>Ouvrez un cas pour comparer le résultat de la fonction avec la réponse du modèle. La conformité porte sur le choix d’appeler ou non la fonction attendue. Vérifiez les données et la formulation avant de conclure sur la qualité.</p>
+    <div class="scroll"><table><thead><tr><th>Cas</th><th>Fonction observée</th><th>Choix</th><th>Durée (s)</th><th>Tokens</th><th>Tok/s</th></tr></thead>
+    <tbody>
+        <tr><td><a href="#cas1">01 · creation</a></td>
+        <td>create_support_ticket</td><td><b class="good">Conforme</b></td><td>99,323</td>
+        <td>77</td><td>2,58</td></tr></tbody></table></div>
+    <p class="help">Mesures enregistrées sur des comptes fictifs. Chaque cas démarre sans historique sur une base indépendante. Le temps de confirmation humaine est exclu. Le débit ne comprend que la génération. La médiane porte sur tous les essais, erreurs comprises.</p>
+    
+        <article id="cas1">
+        <small>ESSAI 01 &nbsp; / &nbsp; TEMPÉRATURE 0,1 &nbsp; / &nbsp; PASSAGE 1</small>
+        <h2>Crée un ticket pour l’erreur E104 qui persiste sur Chrome.</h2>
+        <div>Outil attendu <strong>create_support_ticket</strong> &nbsp; · &nbsp; Outil observé <strong>create_support_ticket</strong></div>
+        <div class="columns">
+        <section><h3>Résultat de la fonction Python</h3><pre>{
+  &quot;id&quot;: 104,
+  &quot;description&quot;: &quot;Erreur E104 persiste sur Chrome&quot;,
+  &quot;statut&quot;: &quot;Ouvert&quot;,
+  &quot;date&quot;: &quot;2026-12-27 18:26:11&quot;,
+  &quot;notes&quot;: []
+}</pre></section>
+        <section><h3>Réponse affichée</h3><p class="answer">Un ticket n°104 a été créé avec le statut Ouvert. La description mentionne l&#x27;erreur E104 persistante sur Chrome. Aucune note supplémentaire n&#x27;a été ajoutée.</p></section>
+        </div><footer><span>2 appel(s) &nbsp; · &nbsp; 1575 tokens en entrée &nbsp; · &nbsp;
+        77 tokens en sortie &nbsp; · &nbsp; 99,323 s</span>
+        <a href="#index">Retour au tableau</a></footer></article></main></body></html>

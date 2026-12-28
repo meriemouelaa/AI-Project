@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScolaDesk · Assistance</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true">
+            <rect width="38" height="38" fill="#164f46" rx="11" />
+            <path d="m8 15 11-6 11 6-11 6z" fill="#ceef9f" />
+            <path d="m10 20 9 5 9-5v5l-9 5-9-5z" fill="white" /></svg
+          >ScolaDesk
+        </div>
+        <button id="status" title="Vérifier le modèle">Connexion…</button>
+        <div class="account">
+          <b id="initial">EJ</b>
+          <div>
+            <strong id="name">École Jasmin</strong
+            ><small id="role">Compte de test</small>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <span class="label">CENTRE D’AIDE &nbsp; / &nbsp; SCOLA</span>
+          <h1>Assistance client</h1>
+        </div>
+        <button class="light" id="reset">＋ &nbsp; Nouvelle discussion</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div class="layout">
+        <section class="box chat">
+          <div class="title">
+            <span class="online"></span>
+            <h2>Conversation</h2>
+            <small id="model"></small>
+          </div>
+          <div id="log" role="log" aria-live="polite"></div>
+          <div class="composer">
+            <details id="shortcuts">
+              <summary>Exemples de demandes</summary>
+              <div id="examples"></div>
+            </details>
+            <form>
+              <textarea
+                required
+                maxlength="600"
+                rows="2"
+                placeholder="Décrivez votre problème…"
+                aria-label="Votre demande"
+              ></textarea
+              ><button
+                id="send"
+                aria-label="Envoyer la demande"
+                title="Envoyer"
+              >
+                ↑
+              </button>
+            </form>
+            <small class="tip"
+              >Entrée pour envoyer &nbsp; · &nbsp; Ne partagez aucun mot de
+              passe.</small
+            >
+          </div>
+        </section>
+        <aside>
+          <section class="box">
+            <div class="title">
+              <h2>Mes tickets</h2>
+              <span id="count"></span
+              ><button
+                id="reload"
+                title="Actualiser"
+                aria-label="Actualiser les tickets"
+              >
+                ↻
+              </button>
+            </div>
+            <div id="tickets"></div>
+          </section>
+          <section class="box inspect">
+            <div class="title"><h2>Dernière opération</h2></div>
+            <div class="inside" id="trace"></div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        Logiciel et comptes fictifs &nbsp; · &nbsp; Session locale sur ce poste
+        &nbsp; · &nbsp; Vérifiez les réponses à l’aide des résultats des outils.
+      </footer>
+    </main>
+  </body>
+</html>
